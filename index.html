@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#102b45">
+<title>中文冒险乐园 V4｜Mandarin Adventure World</title>
+<style>
+:root{--navy:#15354d;--blue:#bde8f6;--cream:#fff8e8;--gold:#ffd166;--mint:#8fe0c1;--coral:#ff8a78;--purple:#b4a6fa;--ink:#18364d;--muted:#607b8e;--shadow:0 10px 25px #18364d18}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#102b45;color:var(--ink)}
+body{overscroll-behavior-y:contain}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible{outline:4px solid #ffbd4a;outline-offset:3px}
+.app{max-width:1100px;min-height:100dvh;margin:auto;background:linear-gradient(155deg,#e5f8ff,#fff7e4 55%,#f0eaff);overflow:hidden;position:relative}
+header{position:sticky;top:0;z-index:10;background:#15354d;color:white;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:950;font-size:clamp(15px,3vw,22px)}.stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#2a526b;color:white;border-radius:30px;padding:7px 10px;font-weight:850;font-size:13px;white-space:nowrap}
+main{padding:clamp(12px,3vw,24px)}.screen{display:none}.screen.active{display:block}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.1;margin:0 0 5px}.sub{font-weight:700;color:#527186;line-height:1.5}
+.card{background:#fffdf7;border:2px solid white;border-radius:23px;padding:16px;box-shadow:var(--shadow);margin:13px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:900;background:#173d59;color:white}
+.btn.light{background:#e8f3f8;color:#214d68}.btn.gold{background:#ffd166;color:#513d13}.btn.pink{background:#ffe5e0;color:#9a493d}
+.btn:active,.island:active,.tile:active{transform:translateY(2px)}
+.mode{border:2px solid #dce8ee;background:#fff;border-radius:15px;padding:10px 13px;min-height:46px;font-weight:850}.mode.active{border-color:#ffb83f;background:#fff2cb}
+.map{background:linear-gradient(145deg,#9ce2d1,#a8dafa 55%,#d9c9ff);border-radius:25px;padding:13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:radial-gradient(#fff 2px,transparent 3px);background-size:45px 45px}
+.islands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.island{border:3px solid #ffffffc9;border-radius:20px;background:#fffdf5;min-height:142px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 6px 0 #427a7950;position:relative;color:var(--ink)}
+.island .emoji{font-size:clamp(38px,7vw,61px);line-height:1.15}.island strong{font-size:16px}.island small{font-size:11px;color:#607b8e;font-weight:750}.island .badge{position:absolute;top:6px;right:6px;background:#fff0b4;border-radius:20px;padding:3px 6px;font-size:10px;font-weight:900}
+.island.done{border-color:#7ad5ad}.island.locked{filter:grayscale(.7);opacity:.6}
+.progress{height:10px;border-radius:20px;background:#e5edf0;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#48c995,#ffd166);transition:width .25s}
+.zone-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tag{background:#e8f4fb;border-radius:30px;padding:7px 11px;font-size:13px;font-weight:900;color:#286184}
+h2{font-size:clamp(21px,4vw,29px);margin:7px 0}.prompt{font-size:clamp(21px,4vw,29px);font-weight:950;line-height:1.3;margin:10px 0 4px}.pinyin{font-size:17px;color:#69869a;font-weight:800}.english{font-size:14px;color:#607b8e;font-weight:700}
+.feedback{min-height:29px;font-weight:900;color:#167b59;margin-top:9px;line-height:1.5}
+.playfield{min-height:220px;background:linear-gradient(145deg,#d8f4e9,#e1f2ff);border-radius:20px;margin:13px 0;padding:14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;overflow:hidden}
+.object{border:3px solid white;border-radius:20px;background:#fff;min-width:95px;min-height:95px;padding:8px;display:grid;place-items:center;box-shadow:0 5px 0 #9db9c6;font-size:48px;touch-action:manipulation}
+.object span{display:block;font-size:12px;font-weight:850;color:#587184}
+.object.selected{outline:4px solid #ffbe4d;background:#fff6d8}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.option{border:3px solid #e0ebef;background:#fff;border-radius:16px;min-height:66px;padding:10px;font-size:19px;font-weight:900;color:#24465e}
+.option.correct{border-color:#58c994;background:#ddf8e9}.option.wrong{border-color:#ff8a78;background:#ffe6e1}
+.missionbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.teacher{background:#f1edff;border:2px dashed #b4a6fa;border-radius:16px;padding:12px;margin-top:13px}.teacher summary{font-weight:900;cursor:pointer}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.shop-item{border:2px solid white;background:#fff;border-radius:17px;min-height:100px;font-size:40px;font-weight:900;display:grid;place-items:center;gap:2px;padding:7px;touch-action:none}.shop-item small{font-size:13px;color:#617b8d}
+.basket{border:3px dashed #6e9fba;border-radius:20px;background:#ffffffa8;min-width:135px;min-height:120px;display:grid;place-items:center;padding:10px;font-size:40px}.basket.active{background:#e2ffef;border-color:#43b982}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:65px;margin:12px 0}
+.tile{border:2px solid #dce8ee;background:#fff;border-radius:13px;padding:11px 14px;font-size:20px;font-weight:900;min-height:48px;touch-action:manipulation}
+.tile.used{opacity:.25;pointer-events:none}.answerline{min-height:58px;border:2px dashed #9ab8c8;border-radius:15px;background:#ffffffa8;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:550px}
+.memory-card{min-height:85px;border:3px solid white;border-radius:15px;background:#5c91ad;color:white;font-size:26px;font-weight:900;box-shadow:0 4px 0 #3d718b}
+.memory-card.open,.memory-card.matched{background:white;color:#214a64;border-color:#8dd8bc}
+.word-grid{width:min(100%,600px);aspect-ratio:1;display:grid;gap:1px;background:#dce8ed;border:2px solid #b9cbd5;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+.word-cell{display:grid;place-items:center;background:white;font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;font-size:clamp(12px,2.8vw,24px);font-weight:800;touch-action:none}
+.word-cell.sel{background:#cceef8}.word-cell.found{background:#c9f2df;color:#08775e}
+.word-targets{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.word-target{background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:8px 11px;font-weight:850}.word-target.done{background:#e0f8e9;border-color:#6cc99b;text-decoration:line-through}
+.modal{position:fixed;inset:0;background:#08263bd9;z-index:30;display:none;place-items:center;padding:16px}.modal.show{display:grid}.modalbox{width:min(520px,100%);background:#fff9e9;border-radius:24px;padding:22px;text-align:center;box-shadow:0 15px 55px #061a2b77}.modalbox .big{font-size:66px}
+textarea,input,select{border:2px solid #dbe7ec;border-radius:12px;padding:10px;width:100%;background:#fff;color:var(--ink)}
+.label{font-size:13px;font-weight:900;display:block;margin:10px 0 5px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#163d56;color:white;padding:11px 17px;border-radius:30px;font-weight:850;z-index:40;display:none;max-width:90%;text-align:center}
+.toast.show{display:block}
+@media(max-width:650px){.islands{grid-template-columns:repeat(2,minmax(0,1fr))}.island{min-height:130px}.options{grid-template-columns:1fr}.shop-grid{grid-template-columns:repeat(2,1fr)}.memory-grid{grid-template-columns:repeat(4,1fr)}.memory-card{min-height:68px}.stats .pill:nth-child(3){display:none}}
+@media(orientation:landscape) and (max-height:520px){header{padding:6px 12px}.island{min-height:100px}.playfield{min-height:145px}.card{margin:8px 0;padding:12px}}
+@media print{header,.zone-head,.teacher,.btn,.mode,.row{display:none!important}.screen{display:none!important}.screen.active{display:block!important}.app{background:white}.card{box-shadow:none;border:0}.playfield{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">🧭 Mandarin Adventure World <small style="font-size:11px;color:#b8d4e3">V4</small></div><div class="stats"><div class="pill">⭐ <b id="stars">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">🧩 <b id="pieces">0</b>/5</div></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div><h1>中文冒险乐园</h1><div class="sub">不是做练习题，是用中文完成冒险！</div></div><div class="row"><button class="mode active" data-mode="explorer">🌱 自由探索</button><button class="mode" data-mode="challenge">🕵️ 挑战模式</button></div></div>
+ <div class="map"><div class="islands">
+  <button class="island" data-zone="forest"><span class="badge" id="b-forest">开始</span><span class="emoji">🌳</span><strong>奇妙森林</strong><small>找东西 · 听声音 · 收集</small></button>
+  <button class="island" data-zone="sports"><span class="badge" id="b-sports">开放</span><span class="emoji">🏀</span><strong>运动岛</strong><small>选动作 · 配对词语</small></button>
+  <button class="island" data-zone="market"><span class="badge" id="b-market">开放</span><span class="emoji">🍉</span><strong>快乐集市</strong><small>买东西 · 拖进篮子</small></button>
+  <button class="island" data-zone="memory"><span class="badge" id="b-memory">开放</span><span class="emoji">🧠</span><strong>记忆神殿</strong><small>翻牌配对 · 记住词语</small></button>
+  <button class="island" data-zone="cave"><span class="badge" id="b-cave">开放</span><span class="emoji">💎</span><strong>宝藏洞穴</strong><small>排列词语 · 解锁宝箱</small></button>
+  <button class="island" data-zone="wordhunt"><span class="badge" id="b-wordhunt">开放</span><span class="emoji">🔎</span><strong>句子侦探社</strong><small>藏句方阵 · 触屏找句</small></button>
+ </div><div class="sub" style="margin:12px 4px 2px;color:#214b61">👆 自己选择想去的地方。每个区域都可以重复探索。</div></div>
+ <div class="card"><div class="row spread"><strong>🗺️ 冒险进度</strong><strong id="worldText">收集 6 块地图碎片，打开终极宝箱！</strong></div><div class="progress"><i id="worldProgress"></i></div><div class="row spread" style="margin-top:10px"><span class="sub" id="welcome">今天想先去哪里？</span><button class="btn gold" id="openTreasure">🎁 看看宝箱</button></div></div>
+ <div class="card"><strong>👩‍🏫 老师控制台</strong><div class="sub">调整孩子模式、修改本课词语和句子，不需要改代码。</div><details class="teacher"><summary>打开课堂设置</summary>
+  <label class="label" for="childName">玩家昵称（可选）</label><input id="childName" placeholder="例如：探险家"/>
+  <label class="label" for="customWords">本课词语（每行：中文,拼音,英文,emoji,区域；区域可选 forest/sports/market）</label><textarea id="customWords" rows="4" placeholder="苹果,píng guǒ,apple,🍎,forest&#10;篮球,lán qiú,basketball,🏀,sports"></textarea>
+  <label class="label" for="customSentences">本课句子（每行一句）</label><textarea id="customSentences" rows="3" placeholder="我喜欢吃苹果&#10;我会打篮球"></textarea>
+  <div class="row"><button class="btn" id="saveTeacher">保存本课内容</button><button class="btn light" id="resetAll">重置游戏进度</button></div><div class="sub" id="teacherStatus"></div>
+ </details></div>
+</section>
+
+<section id="zone" class="screen">
+ <div class="zone-head"><button class="btn light" id="backHome">← 回地图</button><span class="tag" id="zoneTag">🌳 奇妙森林</span><span class="tag" id="zoneStep">任务 1</span></div>
+ <div class="card">
+  <div class="row spread"><div><div class="prompt" id="prompt">找到苹果！</div><div class="pinyin" id="pinyin"></div><div class="english" id="english"></div></div><button class="btn light" id="listen">🔊 听一听</button></div>
+  <div class="playfield" id="playfield"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="row"><button class="btn light" id="hint">💡 给我线索</button><button class="btn gold" id="nextTask">继续 / 换一个任务 →</button></div>
+  <div class="progress"><i id="taskProgress"></i></div>
+  <details class="teacher"><summary>老师提示</summary><p id="teacherTip">先让孩子观察和尝试，再给线索。</p><div class="row"><button class="btn light" id="reveal">给我答案</button><button class="btn light" id="skipTask">跳过这一关</button><button class="btn light" id="replay">重新开始本关</button></div></details>
+ </div>
+</section>
+
+<section id="wordScreen" class="screen">
+ <div class="zone-head"><button class="btn light" id="wordBack">← 回地图</button><span class="tag">🔎 句子侦探社</span><span class="tag">平板触屏版</span></div>
+ <div class="card">
+  <h2>字里行间 · 找出隐藏句子</h2><div class="sub">用手指从第一个字滑到最后一个字。句子只会横向或纵向出现。</div>
+  <div class="row" style="margin:12px 0"><button class="mode active" data-wordmode="guided">🌱 提示模式</button><button class="mode" data-wordmode="detective">🕵️ 侦探模式</button></div>
+  <label class="label" for="wordInput">老师输入句子（每行一句）</label><textarea id="wordInput" rows="3">我喜欢打篮球
+今天的天气很好
+我和朋友去公园
+我想喝一杯水</textarea>
+  <div class="row"><label class="label" style="margin:0;flex:1">方阵大小<select id="gridSize"><option>10</option><option selected>12</option><option>14</option><option>16</option></select></label><button class="btn" id="makeGrid">生成新方阵</button></div>
+  <div class="playfield" style="display:block">
+   <div id="wordGrid" class="word-grid" aria-label="汉字方阵"></div>
+   <div class="word-targets" id="wordTargets" style="margin-top:12px"></div>
+  </div>
+  <div class="feedback" id="wordFeedback">找到句子后，试着读出来！</div>
+  <div class="row"><button class="btn light" id="wordListen">🔊 听目标句</button><button class="btn light" id="wordReveal">显示答案</button><button class="btn light" id="wordShuffle">重新排列</button><button class="btn light" id="wordReset">清除进度</button><button class="btn light" id="wordPng">保存无答案 PNG</button><button class="btn light" id="wordPrint">打印</button></div>
+  <details class="teacher"><summary>老师提示</summary><p>找到句子后，请孩子读一次，再替换一个词造新句子。可将哥哥设为侦探模式，妹妹使用提示模式。</p></details>
+ </div>
+</section>
+</main>
+<div class="modal" id="modal"><div class="modalbox"><div class="big" id="modalEmoji">🎉</div><h2 id="modalTitle">太棒了！</h2><p id="modalText">你完成了任务。</p><div class="row" style="justify-content:center"><button class="btn" id="modalContinue">继续冒险</button><button class="btn light" id="modalMap">回到地图</button></div></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={stars:0,coins:0,pieces:[],completed:{},mode:"explorer",zone:"",task:0,taskDone:false,customWords:[],customSentences:[],wordMode:"guided",grid:[],paths:[],found:new Set(),dragStart:null,wordRewarded:false};
+const defaults=[
+ {name:"苹果",py:"píng guǒ",en:"apple",emoji:"🍎",zone:"forest"},
+ {name:"香蕉",py:"xiāng jiāo",en:"banana",emoji:"🍌",zone:"forest"},
+ {name:"小狗",py:"xiǎo gǒu",en:"puppy",emoji:"🐶",zone:"forest"},
+ {name:"蝴蝶",py:"hú dié",en:"butterfly",emoji:"🦋",zone:"forest"},
+ {name:"篮球",py:"lán qiú",en:"basketball",emoji:"🏀",zone:"sports"},
+ {name:"足球",py:"zú qiú",en:"football",emoji:"⚽",zone:"sports"},
+ {name:"游泳",py:"yóu yǒng",en:"swimming",emoji:"🏊",zone:"sports"},
+ {name:"跑步",py:"pǎo bù",en:"running",emoji:"🏃",zone:"sports"},
+ {name:"西瓜",py:"xī guā",en:"watermelon",emoji:"🍉",zone:"market"},
+ {name:"牛奶",py:"niú nǎi",en:"milk",emoji:"🥛",zone:"market"},
+ {name:"面包",py:"miàn bāo",en:"bread",emoji:"🍞",zone:"market"},
+ {name:"橙子",py:"chéng zi",en:"orange",emoji:"🍊",zone:"market"}
+];
+const tasks={
+ forest:{title:"🌳 奇妙森林",kind:"find",goal:"找到森林里藏起来的东西",tip:"先听中文，再观察图案；可以让孩子描述颜色或大小。"},
+ sports:{title:"🏀 运动岛",kind:"match",goal:"听懂动作，选择正确的运动",tip:"可以先做动作，再让孩子选词；也可以让孩子做动作给老师猜。"},
+ market:{title:"🍉 快乐集市",kind:"basket",goal:"把顾客要买的东西放进篮子",tip:"引导孩子说：我要一个…… / 我要一杯……"},
+ memory:{title:"🧠 记忆神殿",kind:"memory",goal:"翻开卡片，找出中文和图片配对",tip:"鼓励孩子记住卡片位置，不必急着翻完。"},
+ cave:{title:"💎 宝藏洞穴",kind:"sentence",goal:"把打乱的词语排成正确句子",tip:"先读每个词，再讨论谁应该站在句首。"}
+};
+function save(){try{localStorage.setItem("mandarinAdventureV4",JSON.stringify({stars:state.stars,coins:state.coins,pieces:state.pieces,completed:state.completed,mode:state.mode,customWords:state.customWords,customSentences:state.customSentences}));}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem("mandarinAdventureV4")||"{}");Object.assign(state,x);}catch(e){}}
+function say(t){if(!("speechSynthesis"in window)){toast("这台设备暂不支持语音播放");return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.85;speechSynthesis.speak(u)}catch(e){toast("语音播放暂不可用")}}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function stats(){ $("stars").textContent=state.stars;$("coins").textContent=state.coins;$("pieces").textContent=state.pieces.length;$("worldProgress").style.width=(state.pieces.length/6*100)+"%";$("worldText").textContent=state.pieces.length>=6?"终极宝箱可以打开了！":"已经找到 "+state.pieces.length+" / 5 块地图碎片";Object.keys(tasks).forEach(z=>{const b=$("b-"+z);if(b)b.textContent=state.completed[z]?"✓ 完成":"开放";const el=document.querySelector('[data-zone="'+z+'"]');if(el)el.classList.toggle("done",!!state.completed[z]);});$("b-wordhunt").textContent=state.completed.wordhunt?"✓ 完成":"开放";document.querySelector('[data-zone="wordhunt"]').classList.toggle("done",!!state.completed.wordhunt);}
+function award(zone){if(!state.pieces.includes(zone)){state.pieces.push(zone);state.stars+=2;state.coins+=10;save();stats();modal("🧩","获得地图碎片！","你得到 2 颗星星、10 枚金币和一块地图碎片。");}else{state.stars+=1;state.coins+=3;save();stats();modal("⭐","再次挑战成功！","再玩一次也有小奖励！");}}
+function modal(e,t,m){$("modalEmoji").textContent=e;$("modalTitle").textContent=t;$("modalText").textContent=m;$("modal").classList.add("show")}
+function closeModal(){ $("modal").classList.remove("show");}
+function wordsFor(zone){if(state.customWords.length){const chosen=state.customWords.filter(w=>!w.zone||w.zone===zone);if(chosen.length)return chosen;}return defaults.filter(w=>w.zone===zone)}
+function currentWords(){return state.customWords.length?state.customWords:defaults}
+function enterZone(z){if(z==="wordhunt"){openWord();return}state.zone=z;state.task=0;state.taskDone=false;showScreen("zone");renderTask();}
+function renderTask(){const cfg=tasks[state.zone];if(state.mode==="challenge"){$("pinyin").classList.add("hidden");$("english").classList.add("hidden");}else{$("pinyin").classList.remove("hidden");$("english").classList.remove("hidden");}$("zoneTag").textContent=cfg.title;$("zoneStep").textContent="自由探索 · "+(state.task+1);$("prompt").textContent=cfg.goal;$("teacherTip").textContent=cfg.tip;$("pinyin").textContent="";$("english").textContent="";$("feedback").textContent="";$("taskProgress").style.width=(state.taskDone?100:0)+"%";$("options").innerHTML="";const f=$("playfield");f.innerHTML="";
+ if(cfg.kind==="find")renderFind(f);
+ if(cfg.kind==="match")renderMatch(f);
+ if(cfg.kind==="basket")renderBasket(f);
+ if(cfg.kind==="memory")renderMemory(f);
+ if(cfg.kind==="sentence")renderSentence(f);
+}
+function renderFind(f){const arr=wordsFor("forest");const target=arr[(state.task)%arr.length];$("prompt").textContent="找到："+target.name;$("pinyin").textContent=target.py;$("english").textContent="Find the "+target.en+".";const picks=shuffle([target,...shuffle(arr.filter(x=>x!==target)).slice(0,3)]);picks.forEach(w=>{const b=document.createElement("button");b.className="object";b.innerHTML=w.emoji+"<span>"+w.name+"</span>";b.onclick=()=>{if(w===target){b.classList.add("selected");completeTask("找到了！"+w.name+"！");}else{b.classList.add("selected");$("feedback").textContent="再找找看！可以听一听线索。";}};f.append(b);});}
+function renderMatch(f){const arr=wordsFor("sports");const target=arr[state.task%arr.length];$("prompt").textContent="你听到的是哪个运动？";$("pinyin").textContent="";$("english").textContent="Listen, then choose the matching activity.";const listen=document.createElement("button");listen.className="object";listen.textContent="🔊";listen.onclick=()=>say(target.name);f.append(listen);$("options").innerHTML="";shuffle(arr).forEach(w=>{const b=document.createElement("button");b.className="option";b.textContent=w.emoji+" "+w.name;b.onclick=()=>{if(w===target){b.classList.add("correct");$("pinyin").textContent=target.py;$("english").textContent=target.en;completeTask("答对了！"+target.name);}else{b.classList.add("wrong");$("feedback").textContent="差一点！再听一次，或者试着做出动作。";}};$("options").append(b);});}
+function renderBasket(f){const arr=wordsFor("market");const target=arr[state.task%arr.length];$("prompt").textContent="顾客说：我要一个"+target.name+"。";$("pinyin").textContent=target.py;$("english").textContent="Put the correct item into the basket.";const grid=document.createElement("div");grid.className="shop-grid";const basket=document.createElement("div");basket.className="basket";basket.innerHTML="🧺<small style='font-size:13px'>把东西放这里</small>";f.append(grid,basket);shuffle(arr).forEach(w=>{const b=document.createElement("button");b.className="shop-item";b.innerHTML=w.emoji+"<small>"+w.name+"</small>";b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);b.dataset.drag="1";});b.addEventListener("pointerup",e=>{if(b.dataset.drag!=="1")return;b.dataset.drag="0";const r=basket.getBoundingClientRect();if(e.clientX>=r.left-20&&e.clientX<=r.right+20&&e.clientY>=r.top-20&&e.clientY<=r.bottom+20){if(w===target){basket.classList.add("active");basket.innerHTML="🎉<small>买到了！</small>";completeTask("买到了！你可以说：我要一个"+w.name+"。");}else{$("feedback").textContent="这不是顾客要的东西，再试一次！";}}});grid.append(b);});}
+function renderMemory(f){const arr=wordsFor("forest").slice(0,4);const cards=shuffle(arr.flatMap(w=>[{key:w.name,face:w.emoji},{key:w.name,face:w.name}]));let open=[],matched=0;const grid=document.createElement("div");grid.className="memory-grid";f.append(grid);cards.forEach((c,i)=>{const b=document.createElement("button");b.className="memory-card";b.textContent="❔";b.onclick=()=>{if(b.classList.contains("open")||b.classList.contains("matched")||open.length===2)return;b.classList.add("open");b.textContent=c.face;open.push({b,c});if(open.length===2){if(open[0].c.key===open[1].c.key){open.forEach(x=>x.b.classList.add("matched"));say(c.key);matched++;open=[];if(matched===arr.length)completeTask("全部配对成功！")}else{const pair=[...open];setTimeout(()=>pair.forEach(x=>{x.b.classList.remove("open");x.b.textContent="❔"}),700);open=[];}}};grid.append(b);});$("prompt").textContent="翻开卡片，找到图片和中文配对！";$("pinyin").textContent="记住卡片的位置";$("english").textContent="Match each picture with its Chinese word."; }
+function renderSentence(f){const sentences=state.customSentences.length?state.customSentences:["我喜欢吃苹果","我和朋友去公园","今天的天气很好"];const sentence=sentences[state.task%sentences.length];const tokens=sentence.length>8?sentence.match(/.{1,2}/g):[...sentence];const shuffled=shuffle(tokens.map((t,i)=>({t,id:i})));const answer=document.createElement("div");answer.className="answerline";answer.style.width="100%";answer.innerHTML="<span class='sub'>把词语点进正确顺序：</span>";const tray=document.createElement("div");tray.className="tiles";tray.style.width="100%";const selected=[];function refresh(){answer.innerHTML="";selected.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.onclick=()=>{selected.splice(selected.indexOf(x),1);refresh();};answer.append(b);});tray.innerHTML="";shuffled.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.disabled=selected.includes(x);b.onclick=()=>{selected.push(x);refresh();};if(selected.includes(x))b.classList.add("used");tray.append(b);});}
+const check=document.createElement("button");check.className="btn gold";check.textContent="检查句子";check.onclick=()=>{if(selected.map(x=>x.t).join("")===tokens.join(""))completeTask("句子正确！"+sentence);else $("feedback").textContent="顺序还不对。试试先找主语，再找动作。";};f.append(answer,tray,check);refresh();$("prompt").textContent="把词语排成一句完整的话";$("pinyin").textContent="完成后大声读出来";$("english").textContent="Build the sentence, then read it aloud."; }
+function completeTask(msg){if(state.taskDone)return;state.taskDone=true;$("feedback").textContent="🎉 "+msg;$("taskProgress").style.width="100%";say(msg.replace(/[！。]/g,""));if(state.task>=2){state.completed[state.zone]=true;save();award(state.zone);}else{state.stars+=1;state.coins+=3;save();stats();}}
+function nextTask(){if(!state.taskDone){toast("先完成当前的小任务，或者请老师帮你跳过。");return}state.task++;state.taskDone=false;renderTask();}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function openWord(){showScreen("wordScreen");if(state.mode==="challenge"&&state.wordMode!=="detective"){state.wordMode="detective";document.querySelectorAll("[data-wordmode]").forEach(b=>b.classList.toggle("active",b.dataset.wordmode==="detective"));}if(!state.grid.length)makeWordGrid();}
+function cleanSentence(s){return [...s.replace(/[，。！？；、：,.!?;:（）()“”‘’"'\\s]/g,"")].filter(Boolean);}
+function placeWords(words,size){let cells=Array(size*size).fill(""),placed=[];for(const word of shuffle(words)){let ok=false;for(let tries=0;tries<500&&!ok;tries++){const vertical=Math.random()<.5,r=Math.floor(Math.random()*(vertical?size: size-word.length+1)),c=Math.floor(Math.random()*(vertical?size-word.length+1:size));let ids=Array.from({length:word.length},(_,i)=>(r+(vertical?i:0))*size+c+(vertical?0:i));if(ids.every((id,i)=>!cells[id]||cells[id]===word[i])){ids.forEach((id,i)=>cells[id]=word[i]);placed.push({word,ids});ok=true;}}if(!ok)return null;}const filler=[..."我你他我们喜欢今天明天学校公园天气很好苹果香蕉朋友老师学生运动快乐跑步游泳篮球足球"];cells=cells.map(x=>x||filler[Math.floor(Math.random()*filler.length)]);return {cells,placed};}
+function makeWordGrid(){let words=[...new Set($("wordInput").value.split(/\n+/).map(cleanSentence).filter(x=>x.length).map(x=>x.join("")))];if(!words.length){$("wordFeedback").textContent="请至少输入一句话。";return}if(words.some(w=>w.length>24)){ $("wordFeedback").textContent="每句最多 24 个字，请缩短句子。";return}let size=+$("gridSize").value,result=null;for(;size<=24;size+=2){result=placeWords(words,size);if(result)break;}if(!result){$("wordFeedback").textContent="句子太多或太长，请减少句子数量。";return}state.grid=result.cells;state.paths=result.placed;state.found=new Set();state.wordRewarded=false;drawWordGrid();$("wordFeedback").textContent="方阵准备好了！从任意一句开始找。";renderWordTargets();}
+function drawWordGrid(){const g=$("wordGrid"),size=Math.sqrt(state.grid.length);g.style.gridTemplateColumns=`repeat(${size},1fr)`;g.innerHTML="";state.grid.forEach((ch,i)=>{const b=document.createElement("div");b.className="word-cell";b.textContent=ch;b.dataset.i=i;g.append(b);});}
+function renderWordTargets(){$("wordTargets").innerHTML="";state.paths.forEach(p=>{const b=document.createElement("span");b.className="word-target"+(state.found.has(p.word)?" done":"");b.textContent=state.wordMode==="guided"||state.found.has(p.word)?p.word:(p.word.length+" 个字");$("wordTargets").append(b);});}
+function selectWordCell(id){if(state.dragStart===null){state.dragStart=id;document.querySelectorAll(".word-cell").forEach(x=>x.classList.remove("sel"));$(``).textContent;const c=document.querySelector(`.word-cell[data-i="${id}"]`);if(c)c.classList.add("sel");return;}const end=id;state.dragStart=null;const n=Math.sqrt(state.grid.length),a=+document.querySelector(".word-cell.sel")?.dataset.i;if(Number.isNaN(a))return;let ids=[];if(Math.floor(a/n)===Math.floor(end/n)){const step=end>=a?1:-1;for(let i=a;;i+=step){ids.push(i);if(i===end)break;}}else if(a%n===end%n){const step=end>=a?n:-n;for(let i=a;;i+=step){ids.push(i);if(i===end)break;}}else{$("wordFeedback").textContent="请沿着同一行或同一列选择。";return;}const p=state.paths.find(p=>!state.found.has(p.word)&&(sameArr(p.ids,ids)||sameArr([...p.ids].reverse(),ids)));if(p){state.found.add(p.word);$("wordFeedback").textContent="🎉 找到："+p.word+"！";say(p.word);renderWordTargets();ids.forEach(i=>document.querySelector(`.word-cell[data-i="${i}"]`)?.classList.add("found"));if(state.found.size===state.paths.length&&!state.wordRewarded){state.wordRewarded=true;state.completed.wordhunt=true;state.pieces.includes("wordhunt")||state.pieces.push("wordhunt");state.stars+=2;state.coins+=10;save();stats();modal("🧩","句子侦探任务完成！","获得地图碎片、星星和金币！");}}else{$("wordFeedback").textContent="差一点！请找完整句子。";document.querySelectorAll(".word-cell").forEach(x=>x.classList.remove("sel"));}}
+function sameArr(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i]);}
+function setupWordTouch(){const g=$("wordGrid");let start=null,tapStart=null;g.addEventListener("pointerdown",e=>{const c=e.target.closest(".word-cell");if(!c)return;start=+c.dataset.i;document.querySelectorAll(".word-cell").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");try{g.setPointerCapture(e.pointerId)}catch(err){}});g.addEventListener("pointerup",e=>{if(start===null)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest(".word-cell");const end=el?+el.dataset.i:start;const a=start;start=null;if(a!==end){tapStart=null;checkWordPath(a,end);return;}if(tapStart===null){tapStart=a;$("wordFeedback").textContent="已选第一个字，再点句子的最后一个字。";return;}const first=tapStart;tapStart=null;checkWordPath(first,end);});g.addEventListener("pointercancel",()=>{start=null;});}
+function checkWordPath(a,end){const n=Math.sqrt(state.grid.length);let ids=[];if(Math.floor(a/n)===Math.floor(end/n)){const step=end>=a?1:-1;for(let i=a;;i+=step){ids.push(i);if(i===end)break;}}else if(a%n===end%n){const step=end>=a?n:-n;for(let i=a;;i+=step){ids.push(i);if(i===end)break;}}else{$("wordFeedback").textContent="请沿着同一行或同一列滑动。";return;}const p=state.paths.find(p=>!state.found.has(p.word)&&(sameArr(p.ids,ids)||sameArr([...p.ids].reverse(),ids)));if(p){state.found.add(p.word);$("wordFeedback").textContent="🎉 找到："+p.word+"！";say(p.word);renderWordTargets();ids.forEach(i=>document.querySelector(`.word-cell[data-i="${i}"]`)?.classList.add("found"));if(state.found.size===state.paths.length&&!state.wordRewarded){state.wordRewarded=true;state.completed.wordhunt=true;if(!state.pieces.includes("wordhunt"))state.pieces.push("wordhunt");state.stars+=2;state.coins+=10;save();stats();modal("🧩","句子侦探任务完成！","获得地图碎片、星星和金币！");}}else{$("wordFeedback").textContent="再试一次！完整连出隐藏句子。";document.querySelectorAll(".word-cell").forEach(x=>x.classList.remove("sel"));}}
+function saveWordPng(){if(!state.grid.length){toast("请先生成方阵");return;}const n=Math.sqrt(state.grid.length),cell=64,pad=24,canvas=document.createElement("canvas");canvas.width=canvas.height=n*cell+pad*2;const c=canvas.getContext("2d");c.fillStyle="#ffffff";c.fillRect(0,0,canvas.width,canvas.height);c.strokeStyle="#dce6eb";c.lineWidth=1;c.font='36px "KaiTi","STKaiti",serif';c.textAlign="center";c.textBaseline="middle";state.grid.forEach((ch,i)=>{const r=Math.floor(i/n),col=i%n,x=pad+col*cell,y=pad+r*cell;c.strokeRect(x,y,cell,cell);c.fillStyle="#203b50";c.fillText(ch,x+cell/2,y+cell/2);});const a=document.createElement("a");a.download="句子侦探-练习方阵.png";a.href=canvas.toDataURL("image/png");a.click();}
+function init(){load();stats();document.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>enterZone(b.dataset.zone)));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));$("welcome").textContent=state.mode==="challenge"?"挑战模式：隐藏更多提示，自己破解任务！":"自由探索：自己选择地点和玩法。";save();});$("backHome").onclick=()=>showScreen("home");$("wordBack").onclick=()=>showScreen("home");$("nextTask").onclick=nextTask;$("listen").onclick=()=>say($("prompt").textContent);$("hint").onclick=()=>{$("feedback").textContent=tasks[state.zone].tip;};$("reveal").onclick=()=>{$("feedback").textContent="参考答案："+$("prompt").textContent+"。请孩子跟读一次，再试着自己完成。";};$("skipTask").onclick=()=>{state.taskDone=true;$("feedback").textContent="老师已跳过这一关，可以继续冒险。";$("taskProgress").style.width="100%";};$("replay").onclick=()=>{state.task=0;state.taskDone=false;renderTask();};$("modalContinue").onclick=()=>{closeModal();if(state.zone&&state.zone!=="wordhunt")nextTask();else showScreen("home");};$("modalMap").onclick=()=>{closeModal();showScreen("home");};$("openTreasure").onclick=()=>{if(state.pieces.length>=6)modal("🏆","终极宝箱开启！","你已经成为中文冒险大师！");else modal("🔒","宝箱还没打开","再收集 "+(6-state.pieces.length)+" 块地图碎片就可以打开。");};$("saveTeacher").onclick=()=>{state.customWords=$("customWords").value.split(/\n+/).map(line=>{const [name,py="",en="",emoji="✨"]=line.split(",").map(x=>x.trim());const zone=line.split(",").map(x=>x.trim())[4]||"";return name?{name,py,en,emoji,zone}:null;}).filter(Boolean);state.customSentences=$("customSentences").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);save();$("teacherStatus").textContent="已保存！下次进入游戏会使用本课词语和句子。";};$("resetAll").onclick=()=>{if(confirm("确定重置所有星星、金币和地图进度吗？")){localStorage.removeItem("mandarinAdventureV4");location.reload();}};$("makeGrid").onclick=makeWordGrid;$("wordListen").onclick=()=>{const left=state.paths.filter(p=>!state.found.has(p.word));if(left.length)say(left[0].word);};$("wordReveal").onclick=()=>{state.paths.forEach(p=>p.ids.forEach(i=>document.querySelector(`.word-cell[data-i="${i}"]`)?.classList.add("found")));$("wordFeedback").textContent="已显示答案。";};$("wordReset").onclick=()=>{state.found.clear();drawWordGrid();renderWordTargets();$("wordFeedback").textContent="进度已清除，再试一次！";};$("wordShuffle").onclick=makeWordGrid;$("wordPng").onclick=saveWordPng;$("wordPrint").onclick=()=>window.print();document.querySelectorAll("[data-wordmode]").forEach(b=>b.onclick=()=>{state.wordMode=b.dataset.wordmode;document.querySelectorAll("[data-wordmode]").forEach(x=>x.classList.toggle("active",x===b));renderWordTargets();});setupWordTouch();$("childName").addEventListener("change",()=>{$("welcome").textContent="欢迎回来，"+$("childName").value+"！"});if(state.customWords.length)$("customWords").value=state.customWords.map(w=>[w.name,w.py,w.en,w.emoji,w.zone||""].join(",")).join("\n");if(state.customSentences.length)$("customSentences").value=state.customSentences.join("\n");}
+init();
+</script>
+</body></html>
