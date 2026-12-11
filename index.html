@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102b45">
-<title>中文冒险乐园 V10.1｜Mandarin Adventure World</title>
+<title>中文冒险乐园 V10.2｜Mandarin Adventure World</title>
 <style>
 :root{--navy:#15354d;--blue:#bde8f6;--cream:#fff8e8;--gold:#ffd166;--mint:#8fe0c1;--coral:#ff8a78;--purple:#b4a6fa;--ink:#18364d;--muted:#607b8e;--shadow:0 10px 25px #18364d18}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#102b45;color:var(--ink)}
@@ -106,7 +106,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">🧭 Mandarin Adventure World <small style="font-size:11px;color:#b8d4e3">V10.1</small></div><div class="stats"><div class="pill">⭐ <b id="stars">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">🧩 <b id="pieces">0</b>/6</div></div></header>
+<header><div class="brand">🧭 Mandarin Adventure World <small style="font-size:11px;color:#b8d4e3">V10.2</small></div><div class="stats"><div class="pill">⭐ <b id="stars">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">🧩 <b id="pieces">0</b>/6</div></div></header>
 <main>
 <section id="home" class="screen active">
  <div class="hero"><div><h1>中文冒险乐园</h1><div class="sub">不是做练习题，是用中文完成冒险！</div></div><div class="row"><button class="mode active" data-mode="explorer">🌱 自由探索</button><button class="mode" data-mode="challenge">🕵️ 挑战模式</button></div></div>
@@ -368,8 +368,48 @@ function say(t){
  }catch(e){speechBusy=false;toast("语音播放暂不可用");}
 }
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function showScreen(id){const target=$(id);if(!target){console.error("Missing screen:",id);toast("这个页面暂时无法打开，请返回地图重试。");return false;}document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));target.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});return true;}
 function stats(){ $("stars").textContent=state.stars;$("coins").textContent=state.coins;$("pieces").textContent=state.pieces.length;$("worldProgress").style.width=(state.pieces.length/6*100)+"%";$("worldText").textContent=state.pieces.length>=6?"终极宝箱可以打开了！":"已经找到 "+state.pieces.length+" / 6 块地图碎片";Object.keys(tasks).forEach(z=>{const b=$("b-"+z);if(b)b.textContent=state.completed[z]?"✓ 完成":"开放";const el=document.querySelector('[data-zone="'+z+'"]');if(el)el.classList.toggle("done",!!state.completed[z]);});$("b-wordhunt").textContent=state.completed.wordhunt?"✓ 完成":"开放";document.querySelector('[data-zone="wordhunt"]').classList.toggle("done",!!state.completed.wordhunt);}
+function wordsFor(zone){if(state.customWords.length){const chosen=state.customWords.filter(w=>w&&w.name&&(!w.zone||w.zone===zone));if(chosen.length)return chosen;}return defaults.filter(w=>w.zone===zone)}
+function currentWords(){return state.customWords.length?state.customWords:defaults}
+function enterZone(z){if(z==="wordhunt"){openWord();return;}if(!tasks[z]){toast("这个区域暂时没有可用任务。");return;}state.zone=z;state.task=0;state.taskDone=false;if(showScreen("zone"))renderTask();}
+function renderTask(){const cfg=tasks[state.zone];if(state.mode==="challenge"){$("pinyin").classList.add("hidden");$("english").classList.add("hidden");}else{$("pinyin").classList.remove("hidden");$("english").classList.remove("hidden");}$("zoneTag").textContent=cfg.title;$("zoneStep").textContent="自由探索 · "+(state.task+1);$("prompt").textContent=cfg.goal;$("teacherTip").textContent=cfg.tip;$("pinyin").textContent="";$("english").textContent="";$("feedback").textContent="";$("taskProgress").style.width=(state.taskDone?100:0)+"%";$("options").innerHTML="";const f=$("playfield");f.innerHTML="";
+ if(cfg.kind==="find")renderFind(f);
+ if(cfg.kind==="match")renderMatch(f);
+ if(cfg.kind==="basket")renderBasket(f);
+ if(cfg.kind==="memory")renderMemory(f);
+ if(cfg.kind==="sentence")renderSentence(f);
+}
+function renderFind(f){const arr=wordsFor("forest");const target=arr[(state.task)%arr.length];$("prompt").textContent="找到："+target.name;$("pinyin").textContent=target.py;$("english").textContent="Find the "+target.en+".";const picks=shuffle([target,...shuffle(arr.filter(x=>x!==target)).slice(0,3)]);picks.forEach(w=>{const b=document.createElement("button");b.className="object";const icon=document.createElement("span");icon.textContent=w.emoji||"✨";icon.style.fontSize="42px";const label=document.createElement("span");label.textContent=w.name;b.append(icon,label);b.onclick=()=>{if(w===target){b.classList.add("selected");completeTask("找到了！"+w.name+"！");}else{b.classList.add("selected");$("feedback").textContent="再找找看！可以听一听线索。";}};f.append(b);});}
+function renderMatch(f){const arr=wordsFor("sports");const target=arr[state.task%arr.length];$("prompt").textContent="你听到的是哪个运动？";$("pinyin").textContent="";$("english").textContent="Listen, then choose the matching activity.";const listen=document.createElement("button");listen.className="object";listen.textContent="🔊";listen.onclick=()=>say(target.name);f.append(listen);$("options").innerHTML="";shuffle(arr).forEach(w=>{const b=document.createElement("button");b.className="option";b.textContent=w.emoji+" "+w.name;b.onclick=()=>{if(w===target){b.classList.add("correct");$("pinyin").textContent=target.py;$("english").textContent=target.en;completeTask("答对了！"+target.name);}else{b.classList.add("wrong");$("feedback").textContent="差一点！再听一次，或者试着做出动作。";}};$("options").append(b);});}
+function renderBasket(f){const arr=wordsFor("market");const target=arr[state.task%arr.length];$("prompt").textContent="顾客说：我要一个"+target.name+"。";$("pinyin").textContent=target.py;$("english").textContent="Put the correct item into the basket.";const grid=document.createElement("div");grid.className="shop-grid";const basket=document.createElement("div");basket.className="basket";basket.innerHTML="🧺<small style='font-size:13px'>把东西放这里</small>";f.append(grid,basket);shuffle(arr).forEach(w=>{const b=document.createElement("button");b.className="shop-item";const icon=document.createElement("span");icon.textContent=w.emoji||"✨";const label=document.createElement("small");label.textContent=w.name;b.append(icon,label);b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);b.dataset.drag="1";});b.addEventListener("pointerup",e=>{if(b.dataset.drag!=="1")return;b.dataset.drag="0";const r=basket.getBoundingClientRect();if(e.clientX>=r.left-20&&e.clientX<=r.right+20&&e.clientY>=r.top-20&&e.clientY<=r.bottom+20){if(w===target){basket.classList.add("active");basket.innerHTML="🎉<small>买到了！</small>";completeTask("买到了！你可以说：我要一个"+w.name+"。");}else{$("feedback").textContent="这不是顾客要的东西，再试一次！";}}});grid.append(b);});}
+function renderMemory(f){
+ f.innerHTML="";
+ const panel=document.createElement("div");panel.className="memory-settings";
+ panel.innerHTML="<div class='row spread'><label class='label'>每局词语数量 <select id='memoryCount' class='voice-select' style='width:auto'><option value='4'>4 组</option><option value='6'>6 组</option><option value='8'>8 组</option><option value='10'>10 组</option></select></label><label class='label'>词库范围 <select id='memoryCategory' class='voice-select' style='width:auto'><option value='all'>全部词汇</option><option value='forest'>森林</option><option value='sports'>运动</option><option value='market'>集市</option></select></label></div><p class='sub'>每组配对：图片 / 图标 ↔ 中文词语。完成配对后听中文发音。</p><button class='btn light' id='memoryNew'>🔄 换一组词语</button>";
+ f.append(panel);$("memoryCount").value=String(state.memoryPairs||6);$("memoryCategory").value=state.memoryCategory||"all";
+ $("memoryCount").onchange=()=>{state.memoryPairs=Number($("memoryCount").value);save();renderMemory(f);};
+ $("memoryCategory").onchange=()=>{state.memoryCategory=$("memoryCategory").value;save();renderMemory(f);};
+ $("memoryNew").onclick=()=>renderMemory(f);
+ let pool=(state.memoryCategory==="all"?currentWords():wordsFor(state.memoryCategory)).filter(w=>w&&w.name);
+ const seen=new Set();pool=pool.filter(w=>{if(seen.has(w.name))return false;seen.add(w.name);return true;});
+ if(pool.length<2)pool=pool.concat(defaults.filter(w=>!seen.has(w.name)));
+ const arr=shuffle(pool).slice(0,Math.min(Number(state.memoryPairs)||6,pool.length));
+ const cards=shuffle(arr.flatMap(w=>[{key:w.name,face:w.emoji||"🖼️"},{key:w.name,face:w.name}]));
+ let open=[],matched=0,locked=false;const grid=document.createElement("div");grid.className="memory-grid";f.append(grid);
+ cards.forEach(c=>{const b=document.createElement("button");b.className="memory-card";b.textContent="❔";b.setAttribute("aria-label","翻开卡片");b.onclick=()=>{
+ if(locked||b.classList.contains("open")||b.classList.contains("matched"))return;
+ b.classList.add("open");b.textContent=c.face;open.push({b,c});
+ if(open.length===2){if(open[0].c.key===open[1].c.key){open.forEach(x=>{x.b.classList.add("matched");x.b.disabled=true;});say(c.key);matched++;open=[];$("prompt").textContent="已配对 "+matched+" / "+arr.length+" 组";if(matched===arr.length)completeTask("全部 "+arr.length+" 组词语配对成功！");}else{locked=true;const pair=[...open];setTimeout(()=>{pair.forEach(x=>{x.b.classList.remove("open");x.b.textContent="❔";});open=[];locked=false;},850);}}
+ };grid.append(b);});
+ $("prompt").textContent="翻开卡片，找到图片和中文配对！";$("pinyin").textContent="本局 "+arr.length+" 组词语 · 配对后听发音";$("english").textContent="Match the picture with the Chinese word.";
+}
+const sentenceBank=[
+"因为火山蛋糕太烫了，所以小熊戴上了冬天的手套","虽然机器人不会吃饭，但是它会认真地给胡萝卜浇水","如果章鱼学会骑自行车，就能同时拿八张停车票","不是小猫打翻了牛奶，而是窗帘被风吹倒了","先把会唱歌的鞋子放进箱子，然后检查有没有漏掉袜子","最后一只饼干躲进了冰箱，因为它害怕被茶杯发现","校长发现走廊里有一串脚印，却没有发现任何鞋子","小企鹅把雨伞借给了仙人掌，因为仙人掌也怕淋雨","虽然大象坐在小椅子上，但是椅子一点也不害怕","如果你把地图倒过来看，宝藏就会出现在厨房旁边","不是所有会发光的东西都是星星，有些只是萤火虫","因为闹钟迟到了十分钟，所以太阳决定再睡一会儿","小狗把自己的名字写在菜单上，想点一份骨头汤","厨师没有找到盐，却在口袋里发现了三颗弹珠","如果袜子自己会走路，它们就不会总是失踪了","虽然这把雨伞破了一个洞，但是它仍然想参加游泳比赛","先听清楚门后的声音，然后判断是谁在敲门","不是兔子跑得太慢，而是终点线偷偷移动了","博物馆里的恐龙骨架每天晚上都想去跳舞","因为企鹅忘记带围巾，所以它向雪人借了一条","小狐狸把三把钥匙分别藏在书架、花盆和鞋盒里","如果每个人都说真话，就能更快找到丢失的奖杯","虽然箱子看起来很轻，但是里面装满了棉花糖","不是风把帽子吹走了，而是帽子想去旅行","最后一个到达操场的人，竟然是一直站在终点的裁判","猫头鹰白天睡觉不是因为懒，而是因为它晚上要工作","因为地板上有水，所以机器人改用轮子慢慢前进","如果你先拿蓝色卡片再拿黄色卡片，就能打开秘密抽屉","小猪不喜欢泥巴浴，却非常喜欢泡泡浴","虽然这道谜题看起来简单，但是有两条线索互相矛盾"
+];
+function renderSentence(f){const sentences=state.customSentences.length?state.customSentences:sentenceBank;const sentence=sentences[state.task%sentences.length];const tokens=sentence.length>8?sentence.match(/.{1,2}/g):[...sentence];const shuffled=shuffle(tokens.map((t,i)=>({t,id:i})));const answer=document.createElement("div");answer.className="answerline";answer.style.width="100%";answer.innerHTML="<span class='sub'>把词语点进正确顺序：</span>";const tray=document.createElement("div");tray.className="tiles";tray.style.width="100%";const selected=[];function refresh(){answer.innerHTML="";selected.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.onclick=()=>{selected.splice(selected.indexOf(x),1);refresh();};answer.append(b);});tray.innerHTML="";shuffled.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.disabled=selected.includes(x);b.onclick=()=>{selected.push(x);refresh();};if(selected.includes(x))b.classList.add("used");tray.append(b);});}
+const check=document.createElement("button");check.className="btn gold";check.textContent="检查句子";check.onclick=()=>{if(selected.map(x=>x.t).join("")===tokens.join(""))completeTask("句子正确！"+sentence);else $("feedback").textContent="顺序还不对。试试先找主语，再找动作。";};f.append(answer,tray,check);refresh();$("prompt").textContent="把词语排成一句完整的话";$("pinyin").textContent="完成后大声读出来";$("english").textContent="Build the sentence, then read it aloud."; }
+
 function award(zone){
  if(state.pieces.includes(zone))return false;
  state.pieces.push(zone);state.stars+=2;state.coins+=10;save();stats();
@@ -526,11 +566,14 @@ const detectiveBank={
   {title:"第一案：谁在说谎？",intro:"三个人各说了一句话。已知只有一个人说谎。",people:[["🐰","小兔","我不是小偷"],["🐻","小熊","小兔是小偷"],["🦊","小狐狸","小熊不是小偷"]],clues:["小兔说：「我不是小偷。」","小熊说：「小兔是小偷。」","小狐狸说：「小熊不是小偷。」","已知：小兔是小偷，而且三个人中只有一个人说谎。"],question:"谁在说谎？",answer:"小兔",reason:"小兔说自己不是小偷，但已知小兔就是小偷，所以小兔说谎；另外两句话都是真的。",hint:"先看已知事实，再逐句检查。"},
   {title:"第二案：谁打翻了果汁？",intro:"桌上的果汁洒了。三个人各说一句话，只有一个人说谎。已知小猫打翻了果汁。",people:[["🐱","小猫","不是我"],["🐶","小狗","是小猫"],["🐼","熊猫","小狗说的是真的"]],clues:["小猫说：「不是我。」","小狗说：「是小猫。」","熊猫说：「小狗说的是真的。」","已知：小猫打翻了果汁，且只有一个人说谎。"],question:"谁说了谎？",answer:"小猫",reason:"小猫说不是自己，但事实是小猫打翻了果汁；小狗和熊猫说的都是真的。",hint:"把‘已知事实’和三个人的话逐一比较。"},
   {title:"第三案：泡泡是谁放的？",intro:"浴室里全是泡泡。已知小狗放了泡泡，而且只有一个人说谎。",people:[["🐶","小狗","不是我放的"],["🐰","小兔","小狗放的"],["🐻","小熊","小兔说的是真的"]],clues:["小狗说：「不是我放的。」","小兔说：「小狗放的。」","小熊说：「小兔说的是真的。」","已知：小狗放了泡泡，且只有一个人说谎。"],question:"谁在说谎？",answer:"小狗",reason:"小狗否认自己放泡泡，但已知就是小狗放的；小兔和小熊都说了真话。",hint:"先找出与事实相反的那句话。"}
+  ,{title:"进阶案：谁说的话和证据冲突？",intro:"奖杯放在一个盒子里。三个人各说一句话。已知只有一个人说谎，证据显示奖杯在蓝盒子里。",people:[["🐰","兔子","奖杯不在红盒子里"],["🐻","熊","奖杯在红盒子里"],["🦊","狐狸","熊说的是假话"]],clues:["证据已经确认：奖杯在蓝盒子里。","兔子说：‘奖杯不在红盒子里。’","熊说：‘奖杯在红盒子里。’","狐狸说：‘熊说的是假话。’","三个人中只有一个人说谎。"],question:"谁在说谎？",answer:"熊",reason:"奖杯在蓝盒子里，所以兔子说‘不在红盒子里’是真话；熊说在红盒子里是假话；狐狸正确指出熊说了假话。",hint:"不要猜谁看起来可疑，逐句对照已经确认的证据。"}
  ],
  queue:[
   {title:"第一案：谁排在中间？",intro:"三位朋友要排队进入城堡。根据线索排出顺序。",people:[["🐰","小兔",""],["🐻","小熊",""],["🦊","小狐狸",""]],clues:["小熊排在最左边。","小兔排在小熊的右边。","小狐狸排在小兔的右边。"],question:"谁排在中间？",answer:"小兔",reason:"顺序是小熊、小兔、小狐狸，所以小兔在中间。",hint:"从最左边开始，按照‘右边’的线索排列。"},
   {title:"第二案：谁最后进厕所？",intro:"三个动物排队洗手。请按线索找出最后一个。",people:[["🐷","小猪",""],["🐱","小猫",""],["🐶","小狗",""]],clues:["小猫排在第一位。","小狗排在小猫后面。","小猪排在小狗后面。"],question:"谁最后洗手？",answer:"小猪",reason:"顺序是小猫、小狗、小猪，所以小猪最后洗手。",hint:"‘后面’表示排在更靠后的位置。"},
   {title:"第三案：谁坐在小熊旁边？",intro:"三个朋友坐在长椅上。找出坐在小熊右边的人。",people:[["🐰","小兔",""],["🐻","小熊",""],["🦊","小狐狸",""]],clues:["小兔坐在最左边。","小熊坐在小兔右边。","小狐狸坐在小熊右边。"],question:"谁坐在小熊右边？",answer:"小狐狸",reason:"从左到右是小兔、小熊、小狐狸，所以小狐狸坐在小熊右边。",hint:"先把三个人从左到右排好。"}
+  ,{title:"进阶案：谁拿走了备用钥匙？",intro:"四只动物都经过了储藏室。备用钥匙最后不见了。请结合四条线索找出拿钥匙的人。",people:[["🦊","狐狸","拿着红色盒子"],["🐼","熊猫","拿着蓝色盒子"],["🐸","青蛙","拿着绿色盒子"],["🐯","老虎","拿着黄色盒子"]],clues:["钥匙在一个盒子里，不在口袋里。","红色盒子里装的是纽扣。","蓝色盒子里装的是纸片。","黄色盒子里装的是铅笔。","青蛙的绿色盒子里装着刚找到的备用钥匙。"],question:"谁拿着备用钥匙？",answer:"青蛙",reason:"红、蓝、黄三个盒子分别装着纽扣、纸片和铅笔；最后一条线索说明绿色盒子里是备用钥匙，而绿色盒子由青蛙拿着。",hint:"把四种颜色和盒子里的物品一一对应，最后看剩下哪一个。"}
+  ,{title:"进阶案：四个座位怎么排？",intro:"四位动物要坐在一排看表演。根据位置关系，推断第二个座位是谁。",people:[["🐰","兔子",""],["🐻","熊",""],["🐼","熊猫",""],["🦊","狐狸",""]],clues:["狐狸坐在最右边，也就是第四个座位。","熊猫紧挨着狐狸，坐在狐狸左边。","兔子坐在熊猫左边。","熊不坐第一个座位，也不坐第四个座位。","四个座位每人只坐一个，不能重复。"],question:"谁坐在第二个座位？",answer:"熊",reason:"狐狸在第四位，熊猫紧挨着狐狸，所以熊猫在第三位。兔子在熊猫左边，只能在第一位；剩下的第二位就是熊。",hint:"先固定第四位和第三位，再安排兔子，最后看空位。"}
  ],
  sentence:[
   {title:"句式挑战：因为……所以……",intro:"小猪闻到一股怪味，捂住了鼻子。把原因和结果连起来。",people:[["🐷","小猪","捂住鼻子"],["🐰","小兔","拿着香皂"],["🐻","小熊","开着窗户"]],clues:["地上有一只没有洗的袜子。","小猪闻到了袜子的味道。","小兔正在洗手，不是怪味的来源。","小熊打开窗户，是为了让空气流通。"],question:"谁闻到袜子味后捂住鼻子？",answer:"小猪",reason:"因为小猪闻到了袜子的味道，所以他捂住了鼻子。",hint:"答案找到后，用‘因为……所以……’说出原因和结果。"},
@@ -541,7 +584,7 @@ const detectiveBank={
 };
 let detectiveMode="thief",detectiveLevel="easy",detectiveIndex=0,detectiveSolved=false,detectiveVisible=0,detectiveAttempts=0,detectiveHints=0,detectiveRewarded=false;
 let detectiveDone=new Set(),detectiveRewardedCases=new Set();
-try{detectiveDone=new Set(JSON.parse(localStorage.getItem("mandarinDetectiveDoneV101")||"[]"));detectiveRewardedCases=new Set(JSON.parse(localStorage.getItem("mandarinDetectiveRewardsV101")||"[]"));}catch(e){}
+try{detectiveDone=new Set(JSON.parse(localStorage.getItem("mandarinDetectiveDoneV102")||"[]"));detectiveRewardedCases=new Set(JSON.parse(localStorage.getItem("mandarinDetectiveRewardsV102")||"[]"));}catch(e){}
 function detectiveCurrent(){const a=detectiveBank[detectiveMode];return a[detectiveIndex%a.length];}
 function detectiveKey(){const a=detectiveBank[detectiveMode];return detectiveMode+":"+(detectiveIndex%a.length);}
 function detectiveRenderClues(){
@@ -571,7 +614,7 @@ function checkDetective(answer){
   $("detectiveExplain").style.display="block";
   const frame=detectiveMode==="sentence"?p.title.replace("句式挑战：",""):"因为……所以……";
   $("detectiveFrameLabel").textContent="表达挑战："+frame+"。请用自己的话说明答案，不要只重复题目。";
-  const rewardKey=detectiveKey();if(!detectiveRewardedCases.has(rewardKey)){detectiveRewardedCases.add(rewardKey);localStorage.setItem("mandarinDetectiveRewardsV101",JSON.stringify([...detectiveRewardedCases]));state.stars+=1;state.coins+=5;detectiveRewarded=true;}
+  const rewardKey=detectiveKey();if(!detectiveRewardedCases.has(rewardKey)){detectiveRewardedCases.add(rewardKey);localStorage.setItem("mandarinDetectiveRewardsV102",JSON.stringify([...detectiveRewardedCases]));state.stars+=1;state.coins+=5;detectiveRewarded=true;}
   $("detectiveSentenceFeedback").textContent=detectiveRewarded?"答对 +1⭐ +5🪙；解释完整可再得奖励。":"本案已领取答题奖励，继续完成表达挑战吧。";save();stats();
  }else{
   $("detectiveFeedback").textContent="还不对。回到线索，找一句能排除这个人的话。你已经尝试 "+detectiveAttempts+" 次。";say("再读一读线索，找出可以排除这个人的信息。");
@@ -582,10 +625,16 @@ function submitDetectiveSentence(){
  if(val.length<8){ $("detectiveSentenceFeedback").textContent="再说完整一点，至少写出一个完整意思。";return; }
  const hasReason=/因为|所以|虽然|但是|如果|就|不是|而是|先|然后|最后/.test(val);
  if(!hasReason){$("detectiveSentenceFeedback").textContent="试着加入一个连接词：因为、所以、虽然、但是、如果、就……";return;}
- const key=detectiveKey();if(!detectiveDone.has(key)){detectiveDone.add(key);localStorage.setItem("mandarinDetectiveDoneV101",JSON.stringify([...detectiveDone]));state.stars+=1;state.coins+=5;save();stats();}
+ const key=detectiveKey();if(!detectiveDone.has(key)){detectiveDone.add(key);localStorage.setItem("mandarinDetectiveDoneV102",JSON.stringify([...detectiveDone]));state.stars+=1;state.coins+=5;save();stats();}
  $("detectiveSentenceFeedback").textContent="表达任务完成！额外 +1⭐ +5🪙。";say("表达得很好！");$("submitDetectiveSentence").disabled=true;
 }
 
+const frameTexts={
+ because:"因为________，所以________。",
+ although:"虽然________，但是________。",
+ if:"如果________，就________。",
+ notbut:"不是________，而是________。"
+};
 function initFrames(){document.querySelectorAll("[data-frame]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-frame]").forEach(x=>x.classList.toggle("active",x===b));$("framePrompt").textContent=frameTexts[b.dataset.frame];});$("speakFrame").onclick=()=>say($("framePrompt").textContent);}
 function initDetective(){
  $("openDetective").onclick=()=>{showScreen("detectiveScreen");renderDetective();};
