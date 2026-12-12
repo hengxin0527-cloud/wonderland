@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102b45">
-<title>中文冒险乐园 V10.2｜Mandarin Adventure World</title>
+<title>中文冒险乐园 V10.3｜Mandarin Adventure World</title>
 <style>
 :root{--navy:#15354d;--blue:#bde8f6;--cream:#fff8e8;--gold:#ffd166;--mint:#8fe0c1;--coral:#ff8a78;--purple:#b4a6fa;--ink:#18364d;--muted:#607b8e;--shadow:0 10px 25px #18364d18}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#102b45;color:var(--ink)}
@@ -106,7 +106,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">🧭 Mandarin Adventure World <small style="font-size:11px;color:#b8d4e3">V10.2</small></div><div class="stats"><div class="pill">⭐ <b id="stars">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">🧩 <b id="pieces">0</b>/6</div></div></header>
+<header><div class="brand">🧭 Mandarin Adventure World <small style="font-size:11px;color:#b8d4e3">V10.3</small></div><div class="stats"><div class="pill">⭐ <b id="stars">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">🧩 <b id="pieces">0</b>/6</div></div></header>
 <main>
 <section id="home" class="screen active">
  <div class="hero"><div><h1>中文冒险乐园</h1><div class="sub">不是做练习题，是用中文完成冒险！</div></div><div class="row"><button class="mode active" data-mode="explorer">🌱 自由探索</button><button class="mode" data-mode="challenge">🕵️ 挑战模式</button></div></div>
@@ -405,9 +405,113 @@ function renderMemory(f){
  $("prompt").textContent="翻开卡片，找到图片和中文配对！";$("pinyin").textContent="本局 "+arr.length+" 组词语 · 配对后听发音";$("english").textContent="Match the picture with the Chinese word.";
 }
 const sentenceBank=[
-"因为火山蛋糕太烫了，所以小熊戴上了冬天的手套","虽然机器人不会吃饭，但是它会认真地给胡萝卜浇水","如果章鱼学会骑自行车，就能同时拿八张停车票","不是小猫打翻了牛奶，而是窗帘被风吹倒了","先把会唱歌的鞋子放进箱子，然后检查有没有漏掉袜子","最后一只饼干躲进了冰箱，因为它害怕被茶杯发现","校长发现走廊里有一串脚印，却没有发现任何鞋子","小企鹅把雨伞借给了仙人掌，因为仙人掌也怕淋雨","虽然大象坐在小椅子上，但是椅子一点也不害怕","如果你把地图倒过来看，宝藏就会出现在厨房旁边","不是所有会发光的东西都是星星，有些只是萤火虫","因为闹钟迟到了十分钟，所以太阳决定再睡一会儿","小狗把自己的名字写在菜单上，想点一份骨头汤","厨师没有找到盐，却在口袋里发现了三颗弹珠","如果袜子自己会走路，它们就不会总是失踪了","虽然这把雨伞破了一个洞，但是它仍然想参加游泳比赛","先听清楚门后的声音，然后判断是谁在敲门","不是兔子跑得太慢，而是终点线偷偷移动了","博物馆里的恐龙骨架每天晚上都想去跳舞","因为企鹅忘记带围巾，所以它向雪人借了一条","小狐狸把三把钥匙分别藏在书架、花盆和鞋盒里","如果每个人都说真话，就能更快找到丢失的奖杯","虽然箱子看起来很轻，但是里面装满了棉花糖","不是风把帽子吹走了，而是帽子想去旅行","最后一个到达操场的人，竟然是一直站在终点的裁判","猫头鹰白天睡觉不是因为懒，而是因为它晚上要工作","因为地板上有水，所以机器人改用轮子慢慢前进","如果你先拿蓝色卡片再拿黄色卡片，就能打开秘密抽屉","小猪不喜欢泥巴浴，却非常喜欢泡泡浴","虽然这道谜题看起来简单，但是有两条线索互相矛盾"
+"因为实验室的风扇坏了，所以桌上的纸飞机一直在原地打转。",
+"虽然小狗把袜子藏进冰箱，但是它忘记关冰箱门了。",
+"如果把冰块放在太阳下面，它就会慢慢融化。",
+"不是闹钟叫醒了我，而是窗外的公鸡唱得太响了。",
+"先检查地图上的红色标记，再沿着河边寻找那座桥。",
+"管理员发现展柜空了，却在屋顶找到一只戴眼镜的乌龟。",
+"厨师不小心把胡椒粉撒进蛋糕，结果大家连续打了好几个喷嚏。",
+"因为企鹅的围巾被风吹走了，所以它请海豹帮忙寻找。",
+"虽然这把雨伞破了一个洞，但是它还能挡住大部分雨水。",
+"如果你把纸箱侧过来，里面的小球就会滚到出口。",
+"不是所有会发光的东西都是星星，有些其实是萤火虫。",
+"猫头鹰白天休息，因为它通常在夜里寻找食物。",
+"小狐狸把三把钥匙分别放进书架、花盆和鞋盒里。",
+"大家都以为饼干被吃掉了，没想到它掉进了沙发缝里。",
+"如果两条线索互相矛盾，我们就要重新检查证据。",
+"虽然大象坐在小椅子上，但是它没有把椅子压坏。",
+"先把湿鞋子放在通风处，然后等它自然晾干。",
+"不是兔子跑得太慢，而是终点线被风吹着移动了。",
+"博物馆的恐龙模型不会走路，但它的影子会随着灯光改变。",
+"因为地板上有一滩水，所以机器人暂时停止前进。",
+"如果把蓝色和黄色颜料混合，就会得到绿色。",
+"小熊打开午餐盒，发现里面装的不是三明治，而是一只玩具青蛙。",
+"虽然这道谜题看起来很简单，但是有一条线索故意说反了。",
+"值日生先擦黑板，再把粉笔整齐地放回盒子里。",
+"消防员检查完警报器，确认它能够正常发出声音。",
+"因为章鱼有八条腕足，所以它可以同时拿起好几样东西。",
+"如果植物长时间得不到水分，叶子就可能变得干枯。",
+"不是小猫打翻了牛奶，而是桌边的球滚过去撞到了杯子。",
+"大家听见柜子里传来声音，打开后却发现是一只打呼噜的仓鼠。",
+"虽然外面下着大雨，但是运动员仍然在室内认真练习。"
 ];
-function renderSentence(f){const sentences=state.customSentences.length?state.customSentences:sentenceBank;const sentence=sentences[state.task%sentences.length];const tokens=sentence.length>8?sentence.match(/.{1,2}/g):[...sentence];const shuffled=shuffle(tokens.map((t,i)=>({t,id:i})));const answer=document.createElement("div");answer.className="answerline";answer.style.width="100%";answer.innerHTML="<span class='sub'>把词语点进正确顺序：</span>";const tray=document.createElement("div");tray.className="tiles";tray.style.width="100%";const selected=[];function refresh(){answer.innerHTML="";selected.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.onclick=()=>{selected.splice(selected.indexOf(x),1);refresh();};answer.append(b);});tray.innerHTML="";shuffled.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.disabled=selected.includes(x);b.onclick=()=>{selected.push(x);refresh();};if(selected.includes(x))b.classList.add("used");tray.append(b);});}
+// 与 sentenceBank 按索引一一对应的儿童友好英文翻译；自由探索模式点击提示后显示。
+const sentenceEnglishBank=[
+"Because the fan in the lab was broken, the paper plane kept spinning around on the table.",
+"Although the puppy hid the socks in the fridge, it forgot to close the fridge door.",
+"If you put an ice cube in the sun, it will slowly melt.",
+"It wasn't the alarm clock that woke me up. It was the rooster outside singing too loudly.",
+"First, check the red mark on the map. Then look for the bridge along the river.",
+"The caretaker found the display case empty, but discovered a turtle wearing glasses on the roof.",
+"The chef accidentally put pepper in the cake, so everyone sneezed several times in a row.",
+"Because the penguin's scarf was blown away by the wind, it asked a seal to help find it.",
+"Although this umbrella has a hole in it, it can still keep out most of the rain.",
+"If you turn the box on its side, the little ball inside will roll towards the exit.",
+"Not everything that shines is a star. Some of them are actually fireflies.",
+"Owls rest during the day because they usually look for food at night.",
+"The little fox put three keys in three different places: the bookshelf, the flowerpot and the shoebox.",
+"Everyone thought the biscuit had been eaten, but it had actually fallen between the sofa cushions.",
+"If two clues contradict each other, we need to check the evidence again.",
+"Although the elephant sat on a little chair, it didn't break the chair.",
+"First, put the wet shoes somewhere with good airflow. Then let them dry naturally.",
+"The rabbit wasn't running too slowly. The finish line was moving in the wind!",
+"The dinosaur model in the museum cannot walk, but its shadow changes when the light moves.",
+"Because there was a puddle on the floor, the robot stopped moving for a while.",
+"If you mix blue and yellow paint, you get green.",
+"The little bear opened its lunchbox and found a toy frog inside instead of a sandwich.",
+"Although this puzzle looks easy, one of the clues has been deliberately turned around.",
+"The student on cleaning duty first cleans the blackboard, then puts the chalk neatly back in the box.",
+"The firefighter checked the alarm and made sure it could make a sound properly.",
+"Because an octopus has eight arms, it can pick up several things at the same time.",
+"If a plant does not get water for a long time, its leaves may become dry.",
+"It wasn't the kitten that knocked over the milk. A ball rolled across the table and hit the cup.",
+"Everyone heard a noise coming from the cupboard. When they opened it, they found a hamster snoring inside.",
+"Although it was raining heavily outside, the athletes continued practising indoors."
+];
+function getSentenceEnglish(sentence){const i=sentenceBank.indexOf(sentence);return i>=0?sentenceEnglishBank[i]:"Ask your teacher to add an English translation for this sentence.";}
+// 默认句子使用人工校对过的语义词块；不再按固定字数机械切分。
+const sentenceTokenBank=[
+["因为","实验室","的","风扇","坏了，","所以","桌上","的","纸飞机","一直","在","原地","打转。"],
+["虽然","小狗","把","袜子","藏进","冰箱，","但是","它","忘记","关","冰箱门","了。"],
+["如果","把","冰块","放在","太阳","下面，","它","就会","慢慢","融化。"],
+["不是","闹钟","叫醒","了","我，","而是","窗外","的","公鸡","唱得","太响","了。"],
+["先","检查","地图","上","的","红色","标记，","再","沿着","河边","寻找","那座桥。"],
+["管理员","发现","展柜","空了，","却","在","屋顶","找到","一只","戴眼镜","的","乌龟。"],
+["厨师","不小心","把","胡椒粉","撒进","蛋糕，","结果","大家","连续","打了","好几个","喷嚏。"],
+["因为","企鹅","的","围巾","被风","吹走","了，","所以","它","请","海豹","帮忙","寻找。"],
+["虽然","这把","雨伞","破了","一个洞，","但是","它","还能","挡住","大部分","雨水。"],
+["如果","你","把","纸箱","侧过来，","里面","的","小球","就会","滚到","出口。"],
+["不是","所有","会发光","的","东西","都是","星星，","有些","其实","是","萤火虫。"],
+["猫头鹰","白天","休息，","因为","它","通常","在","夜里","寻找","食物。"],
+["小狐狸","把","三把","钥匙","分别","放进","书架、","花盆","和","鞋盒","里。"],
+["大家","都","以为","饼干","被吃掉","了，","没想到","它","掉进","了","沙发缝","里。"],
+["如果","两条","线索","互相","矛盾，","我们","就要","重新","检查","证据。"],
+["虽然","大象","坐在","小椅子","上，","但是","它","没有","把","椅子","压坏。"],
+["先","把","湿鞋子","放在","通风处，","然后","等","它","自然","晾干。"],
+["不是","兔子","跑得","太慢，","而是","终点线","被风","吹着","移动","了。"],
+["博物馆","的","恐龙","模型","不会","走路，","但","它","的","影子","会","随着","灯光","改变。"],
+["因为","地板","上","有","一滩水，","所以","机器人","暂时","停止","前进。"],
+["如果","把","蓝色","和","黄色","颜料","混合，","就会","得到","绿色。"],
+["小熊","打开","午餐盒，","发现","里面","装的","不是","三明治，","而是","一只","玩具青蛙。"],
+["虽然","这道","谜题","看起来","很简单，","但是","有","一条","线索","故意","说反","了。"],
+["值日生","先","擦","黑板，","再","把","粉笔","整齐地","放回","盒子","里。"],
+["消防员","检查完","警报器，","确认","它","能够","正常","发出","声音。"],
+["因为","章鱼","有","八条","腕足，","所以","它","可以","同时","拿起","好几样","东西。"],
+["如果","植物","长时间","得不到","水分，","叶子","就","可能","变得","干枯。"],
+["不是","小猫","打翻","了","牛奶，","而是","桌边","的","球","滚过去","撞到","了","杯子。"],
+["大家","听见","柜子","里","传来","声音，","打开","后","却","发现","是","一只","打呼噜","的","仓鼠。"],
+["虽然","外面","下着","大雨，","但是","运动员","仍然","在","室内","认真","练习。"]
+];
+function sentenceTokens(sentence){
+ const i=sentenceBank.indexOf(sentence);
+ if(i>=0)return sentenceTokenBank[i].map((t,id)=>({t,id}));
+ // 自定义句子不做两字硬切；按单字拆分，标点附着在前一个词块，保证不会制造假词。
+ const chars=[...String(sentence)];const out=[];
+ for(const ch of chars){if(/[，。！？；：、,.!?;:]/.test(ch)&&out.length)out[out.length-1]+=ch;else out.push(ch);}
+ return out.map((t,id)=>({t,id}));
+}
+function renderSentence(f){const sentences=(state.customSentences.length?state.customSentences:sentenceBank).filter(x=>typeof x==="string"&&x.trim().length>=4);if(!sentences.length){f.textContent="目前没有可用句子，请老师添加句子后再试。";return;}const sentence=sentences[state.task%sentences.length];const tokens=sentenceTokens(sentence).map(x=>x.t);const shuffled=shuffle(tokens.map((t,i)=>({t,id:i})));const answer=document.createElement("div");answer.className="answerline";answer.style.width="100%";answer.innerHTML="<span class='sub'>把词语点进正确顺序：</span>";const tray=document.createElement("div");tray.className="tiles";tray.style.width="100%";const selected=[];function refresh(){answer.innerHTML="";selected.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.onclick=()=>{selected.splice(selected.indexOf(x),1);refresh();};answer.append(b);});tray.innerHTML="";shuffled.forEach(x=>{const b=document.createElement("button");b.className="tile";b.textContent=x.t;b.disabled=selected.includes(x);b.onclick=()=>{selected.push(x);refresh();};if(selected.includes(x))b.classList.add("used");tray.append(b);});}
 const check=document.createElement("button");check.className="btn gold";check.textContent="检查句子";check.onclick=()=>{if(selected.map(x=>x.t).join("")===tokens.join(""))completeTask("句子正确！"+sentence);else $("feedback").textContent="顺序还不对。试试先找主语，再找动作。";};f.append(answer,tray,check);refresh();$("prompt").textContent="把词语排成一句完整的话";$("pinyin").textContent="完成后大声读出来";$("english").textContent="Build the sentence, then read it aloud."; }
 
 function award(zone){
@@ -648,7 +752,7 @@ function initDetective(){
  $("submitDetectiveSentence").onclick=submitDetectiveSentence;
 }
 
-function init(){load();initVoice();initDetective();initFrames();stats();document.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>enterZone(b.dataset.zone)));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));$("welcome").textContent=state.mode==="challenge"?"挑战模式：隐藏更多提示，自己破解任务！":"自由探索：自己选择地点和玩法。";save();});$("openLogic").onclick=()=>{showScreen("logicScreen");logicStart(3,"starter");};$("openVoice").onclick=()=>{showScreen("voiceScreen");};$("logicBack").onclick=()=>showScreen("home");$("voiceBack").onclick=()=>showScreen("home");document.querySelectorAll("[data-digits]").forEach(b=>b.onclick=()=>logicStart(Number(b.dataset.digits),logic.mission));$("newCode").onclick=()=>logicStart(logic.digits,logic.mission);$("submitGuess").onclick=submitLogic;$("clearGuess").onclick=()=>{logic.guess="";renderPad();};$("logicHint").onclick=logicHint;$("logicWhy").onclick=logicWhy;$("logicEliminate").onclick=logicEliminate;$("logicShowRule").onclick=logicRule;$("showCandidates").onchange=renderLogic;document.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>{const m=b.dataset.mission;logicStart(m==="nohint"?4:3,m);});$("backHome").onclick=()=>showScreen("home");$("wordBack").onclick=()=>showScreen("home");$("nextTask").onclick=nextTask;$("listen").onclick=()=>say($("prompt").textContent);$("hint").onclick=()=>{$("feedback").textContent=tasks[state.zone].tip;};$("reveal").onclick=()=>{$("feedback").textContent="参考答案："+$("prompt").textContent+"。请孩子跟读一次，再试着自己完成。";};$("skipTask").onclick=()=>{state.taskDone=true;$("feedback").textContent="老师已跳过这一关，可以继续冒险。";$("taskProgress").style.width="100%";};$("replay").onclick=()=>{state.task=0;state.taskDone=false;renderTask();};$("modalContinue").onclick=()=>{closeModal();if(state.zone&&state.zone!=="wordhunt")nextTask();else showScreen("home");};$("modalMap").onclick=()=>{closeModal();showScreen("home");};$("openTreasure").onclick=()=>{if(state.pieces.length>=6)modal("🏆","终极宝箱开启！","你已经成为中文冒险大师！");else modal("🔒","宝箱还没打开","再收集 "+(6-state.pieces.length)+" 块地图碎片就可以打开。");};$("saveTeacher").onclick=()=>{state.customWords=$("customWords").value.split(/\n+/).map(line=>{const parts=line.split(",").map(x=>x.trim());const [name,py="",en="",emoji="✨"]=parts;const zone=["forest","sports","market",""].includes(parts[4]||"")?(parts[4]||""):"";return name&&py&&en?{name,py,en,emoji:emoji||"✨",zone}:null;}).filter(Boolean).filter((w,i,a)=>a.findIndex(x=>x.name===w.name&&x.zone===w.zone)===i);state.customSentences=[...new Set($("customSentences").value.split(/\n+/).map(x=>x.trim()).filter(x=>cleanSentence(x).length>=4))];save();$("teacherStatus").textContent="已保存！下次进入游戏会使用本课词语和句子。";};$("resetAll").onclick=()=>{if(confirm("确定重置所有星星、金币和地图进度吗？")){localStorage.removeItem("mandarinAdventureV7");localStorage.removeItem("mandarinAdventureV6");localStorage.removeItem("mandarinAdventureV4");location.reload();}};$("makeGrid").onclick=makeWordGrid;$("wordListen").onclick=()=>{const left=state.paths.filter(p=>!state.found.has(p.word));const target=left[0]||state.paths[0];if(target)say(target.word);else $("wordFeedback").textContent="请先生成方阵。";};$("wordReveal").onclick=()=>{state.paths.forEach(p=>p.ids.forEach(i=>document.querySelector(`.word-cell[data-i="${i}"]`)?.classList.add("target-hint")));$("wordFeedback").textContent="已标出答案位置（教师提示）。这不会自动计入完成，请孩子自己连线。";};$("wordReset").onclick=()=>{state.found.clear();state.activeWordTarget="";drawWordGrid();renderWordTargets();$("wordFeedback").textContent="进度已清除，再试一次！";};$("wordShuffle").onclick=makeWordGrid;$("wordPng").onclick=saveWordPng;$("wordPrint").onclick=()=>window.print();document.querySelectorAll("[data-wordmode]").forEach(b=>b.onclick=()=>{state.wordMode=b.dataset.wordmode;document.querySelectorAll("[data-wordmode]").forEach(x=>x.classList.toggle("active",x===b));renderWordTargets();});setupWordTouch();$("childName").addEventListener("change",()=>{$("welcome").textContent="欢迎回来，"+$("childName").value+"！"});if(state.customWords.length)$("customWords").value=state.customWords.map(w=>[w.name,w.py,w.en,w.emoji,w.zone||""].join(",")).join("\n");if(state.customSentences.length)$("customSentences").value=state.customSentences.join("\n");}
+function init(){load();initVoice();initDetective();initFrames();stats();document.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>enterZone(b.dataset.zone)));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));$("welcome").textContent=state.mode==="challenge"?"挑战模式：隐藏更多提示，自己破解任务！":"自由探索：自己选择地点和玩法。";save();});$("openLogic").onclick=()=>{showScreen("logicScreen");logicStart(3,"starter");};$("openVoice").onclick=()=>{showScreen("voiceScreen");};$("logicBack").onclick=()=>showScreen("home");$("voiceBack").onclick=()=>showScreen("home");document.querySelectorAll("[data-digits]").forEach(b=>b.onclick=()=>logicStart(Number(b.dataset.digits),logic.mission));$("newCode").onclick=()=>logicStart(logic.digits,logic.mission);$("submitGuess").onclick=submitLogic;$("clearGuess").onclick=()=>{logic.guess="";renderPad();};$("logicHint").onclick=logicHint;$("logicWhy").onclick=logicWhy;$("logicEliminate").onclick=logicEliminate;$("logicShowRule").onclick=logicRule;$("showCandidates").onchange=renderLogic;document.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>{const m=b.dataset.mission;logicStart(m==="nohint"?4:3,m);});$("backHome").onclick=()=>showScreen("home");$("wordBack").onclick=()=>showScreen("home");$("nextTask").onclick=nextTask;$("listen").onclick=()=>say($("prompt").textContent);$("hint").onclick=()=>{if(state.zone==="cave"&&state.mode!=="challenge"){const list=state.customSentences.length?state.customSentences:sentenceBank;const current=list[state.task%list.length];const translation=getSentenceEnglish(current);$("feedback").textContent="🇬🇧 English meaning: "+translation;}else{$("feedback").textContent=tasks[state.zone].tip;}};$("reveal").onclick=()=>{$("feedback").textContent="参考答案："+$("prompt").textContent+"。请孩子跟读一次，再试着自己完成。";};$("skipTask").onclick=()=>{state.taskDone=true;$("feedback").textContent="老师已跳过这一关，可以继续冒险。";$("taskProgress").style.width="100%";};$("replay").onclick=()=>{state.task=0;state.taskDone=false;renderTask();};$("modalContinue").onclick=()=>{closeModal();if(state.zone&&state.zone!=="wordhunt")nextTask();else showScreen("home");};$("modalMap").onclick=()=>{closeModal();showScreen("home");};$("openTreasure").onclick=()=>{if(state.pieces.length>=6)modal("🏆","终极宝箱开启！","你已经成为中文冒险大师！");else modal("🔒","宝箱还没打开","再收集 "+(6-state.pieces.length)+" 块地图碎片就可以打开。");};$("saveTeacher").onclick=()=>{state.customWords=$("customWords").value.split(/\n+/).map(line=>{const parts=line.split(",").map(x=>x.trim());const [name,py="",en="",emoji="✨"]=parts;const zone=["forest","sports","market",""].includes(parts[4]||"")?(parts[4]||""):"";return name&&py&&en?{name,py,en,emoji:emoji||"✨",zone}:null;}).filter(Boolean).filter((w,i,a)=>a.findIndex(x=>x.name===w.name&&x.zone===w.zone)===i);state.customSentences=[...new Set($("customSentences").value.split(/\n+/).map(x=>x.trim()).filter(x=>cleanSentence(x).length>=4))];save();$("teacherStatus").textContent="已保存！下次进入游戏会使用本课词语和句子。";};$("resetAll").onclick=()=>{if(confirm("确定重置所有星星、金币和地图进度吗？")){localStorage.removeItem("mandarinAdventureV7");localStorage.removeItem("mandarinAdventureV6");localStorage.removeItem("mandarinAdventureV4");location.reload();}};$("makeGrid").onclick=makeWordGrid;$("wordListen").onclick=()=>{const left=state.paths.filter(p=>!state.found.has(p.word));const target=left[0]||state.paths[0];if(target)say(target.word);else $("wordFeedback").textContent="请先生成方阵。";};$("wordReveal").onclick=()=>{state.paths.forEach(p=>p.ids.forEach(i=>document.querySelector(`.word-cell[data-i="${i}"]`)?.classList.add("target-hint")));$("wordFeedback").textContent="已标出答案位置（教师提示）。这不会自动计入完成，请孩子自己连线。";};$("wordReset").onclick=()=>{state.found.clear();state.activeWordTarget="";drawWordGrid();renderWordTargets();$("wordFeedback").textContent="进度已清除，再试一次！";};$("wordShuffle").onclick=makeWordGrid;$("wordPng").onclick=saveWordPng;$("wordPrint").onclick=()=>window.print();document.querySelectorAll("[data-wordmode]").forEach(b=>b.onclick=()=>{state.wordMode=b.dataset.wordmode;document.querySelectorAll("[data-wordmode]").forEach(x=>x.classList.toggle("active",x===b));renderWordTargets();});setupWordTouch();$("childName").addEventListener("change",()=>{$("welcome").textContent="欢迎回来，"+$("childName").value+"！"});if(state.customWords.length)$("customWords").value=state.customWords.map(w=>[w.name,w.py,w.en,w.emoji,w.zone||""].join(",")).join("\n");if(state.customSentences.length)$("customSentences").value=state.customSentences.join("\n");}
 init();
 </script>
 </body></html>
